@@ -1,0 +1,558 @@
+{
+  "study_area": "Wayanad District, Kerala, India",
+  "n_samples": 442,
+  "n_landslides": 221,
+  "n_non_landslides": 221,
+  "morans_i": {
+    "elevation": {
+      "morans_i": 0.442,
+      "expected_i": -0.0023,
+      "z_score": 20.45,
+      "p_value": 0.001
+    },
+    "slope": {
+      "morans_i": 0.3138,
+      "expected_i": -0.0023,
+      "z_score": 14.78,
+      "p_value": 0.001
+    },
+    "ndvi": {
+      "morans_i": 0.1815,
+      "expected_i": -0.0023,
+      "z_score": 8.29,
+      "p_value": 0.001
+    },
+    "dist_road_m": {
+      "morans_i": 0.3609,
+      "expected_i": -0.0023,
+      "z_score": 17.06,
+      "p_value": 0.001
+    },
+    "dist_stream_m": {
+      "morans_i": 0.297,
+      "expected_i": -0.0023,
+      "z_score": 13.43,
+      "p_value": 0.001
+    },
+    "label": {
+      "morans_i": 0.5537,
+      "expected_i": -0.0023,
+      "z_score": 26.06,
+      "p_value": 0.001
+    }
+  },
+  "vif": {
+    "threshold": 10.0,
+    "initial": [
+      {
+        "feature": "ndvi",
+        "vif": 32.808
+      },
+      {
+        "feature": "tri",
+        "vif": 27.669
+      },
+      {
+        "feature": "slope",
+        "vif": 26.901
+      },
+      {
+        "feature": "ndwi",
+        "vif": 18.861
+      },
+      {
+        "feature": "tpi",
+        "vif": 7.947
+      },
+      {
+        "feature": "curvature",
+        "vif": 7.885
+      },
+      {
+        "feature": "bsi",
+        "vif": 6.299
+      },
+      {
+        "feature": "dist_road_m",
+        "vif": 1.418
+      },
+      {
+        "feature": "dist_stream_m",
+        "vif": 1.368
+      },
+      {
+        "feature": "elevation",
+        "vif": 1.284
+      },
+      {
+        "feature": "aspect_cos",
+        "vif": 1.087
+      },
+      {
+        "feature": "aspect_sin",
+        "vif": 1.058
+      }
+    ],
+    "dropped": [
+      {
+        "feature": "ndvi",
+        "vif_at_drop": 32.808
+      },
+      {
+        "feature": "tri",
+        "vif_at_drop": 27.426
+      }
+    ],
+    "final": [
+      {
+        "feature": "curvature",
+        "vif": 7.831
+      },
+      {
+        "feature": "tpi",
+        "vif": 7.821
+      },
+      {
+        "feature": "bsi",
+        "vif": 2.596
+      },
+      {
+        "feature": "ndwi",
+        "vif": 2.581
+      },
+      {
+        "feature": "dist_road_m",
+        "vif": 1.408
+      },
+      {
+        "feature": "dist_stream_m",
+        "vif": 1.361
+      },
+      {
+        "feature": "elevation",
+        "vif": 1.279
+      },
+      {
+        "feature": "slope",
+        "vif": 1.186
+      },
+      {
+        "feature": "aspect_cos",
+        "vif": 1.085
+      },
+      {
+        "feature": "aspect_sin",
+        "vif": 1.056
+      }
+    ],
+    "selected_features": [
+      "elevation",
+      "slope",
+      "aspect_sin",
+      "aspect_cos",
+      "curvature",
+      "tpi",
+      "ndwi",
+      "bsi",
+      "dist_road_m",
+      "dist_stream_m"
+    ]
+  },
+  "ablation_study": [
+    {
+      "stage": "Stage A: DEM-Only",
+      "n_raw_features": 7,
+      "n_vif_features": 6,
+      "features_used": [
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "curvature",
+        "tpi"
+      ],
+      "dropped_vif": [
+        "tri"
+      ],
+      "Logistic Regression": {
+        "spatial_auc": 0.7023,
+        "spatial_f1": 0.6651,
+        "spatial_recall": 0.6335
+      },
+      "Random Forest": {
+        "spatial_auc": 0.7359,
+        "spatial_f1": 0.6998,
+        "spatial_recall": 0.7014
+      },
+      "Spatial-XAI-XGBoost": {
+        "spatial_auc": 0.7306,
+        "spatial_f1": 0.6947,
+        "spatial_recall": 0.7104
+      }
+    },
+    {
+      "stage": "Stage B: DEM + Sentinel-2",
+      "n_raw_features": 10,
+      "n_vif_features": 8,
+      "features_used": [
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "curvature",
+        "tpi",
+        "ndwi",
+        "bsi"
+      ],
+      "dropped_vif": [
+        "ndvi",
+        "tri"
+      ],
+      "Logistic Regression": {
+        "spatial_auc": 0.7082,
+        "spatial_f1": 0.6589,
+        "spatial_recall": 0.638
+      },
+      "Random Forest": {
+        "spatial_auc": 0.7764,
+        "spatial_f1": 0.7368,
+        "spatial_recall": 0.7285
+      },
+      "Spatial-XAI-XGBoost": {
+        "spatial_auc": 0.7714,
+        "spatial_f1": 0.7261,
+        "spatial_recall": 0.7376
+      }
+    },
+    {
+      "stage": "Stage C: Full Multi-Source (DEM + S2 + OSM)",
+      "n_raw_features": 12,
+      "n_vif_features": 10,
+      "features_used": [
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "curvature",
+        "tpi",
+        "ndwi",
+        "bsi",
+        "dist_road_m",
+        "dist_stream_m"
+      ],
+      "dropped_vif": [
+        "ndvi",
+        "tri"
+      ],
+      "Logistic Regression": {
+        "spatial_auc": 0.8022,
+        "spatial_f1": 0.7448,
+        "spatial_recall": 0.733
+      },
+      "Random Forest": {
+        "spatial_auc": 0.8438,
+        "spatial_f1": 0.777,
+        "spatial_recall": 0.7647
+      },
+      "Spatial-XAI-XGBoost": {
+        "spatial_auc": 0.8434,
+        "spatial_f1": 0.7945,
+        "spatial_recall": 0.7783
+      }
+    }
+  ],
+  "benchmarks": {
+    "Frequency Ratio (GIS)": {
+      "random_cv": {
+        "auc_roc": 0.8222,
+        "f1": 0.7578,
+        "precision": 0.7511,
+        "recall": 0.7647,
+        "accuracy": 0.7557,
+        "confusion_matrix": [
+          [
+            165,
+            56
+          ],
+          [
+            52,
+            169
+          ]
+        ]
+      },
+      "spatial_cv": {
+        "auc_roc": 0.7792,
+        "f1": 0.6943,
+        "precision": 0.7056,
+        "recall": 0.6833,
+        "accuracy": 0.6991,
+        "confusion_matrix": [
+          [
+            158,
+            63
+          ],
+          [
+            70,
+            151
+          ]
+        ]
+      },
+      "leakage_gap_auc": 0.043
+    },
+    "Logistic Regression": {
+      "random_cv": {
+        "auc_roc": 0.8499,
+        "f1": 0.7804,
+        "precision": 0.8068,
+        "recall": 0.7557,
+        "accuracy": 0.7873,
+        "confusion_matrix": [
+          [
+            181,
+            40
+          ],
+          [
+            54,
+            167
+          ]
+        ]
+      },
+      "spatial_cv": {
+        "auc_roc": 0.8022,
+        "f1": 0.7448,
+        "precision": 0.757,
+        "recall": 0.733,
+        "accuracy": 0.7489,
+        "confusion_matrix": [
+          [
+            169,
+            52
+          ],
+          [
+            59,
+            162
+          ]
+        ]
+      },
+      "leakage_gap_auc": 0.0477
+    },
+    "Random Forest": {
+      "random_cv": {
+        "auc_roc": 0.8813,
+        "f1": 0.8182,
+        "precision": 0.8219,
+        "recall": 0.8145,
+        "accuracy": 0.819,
+        "confusion_matrix": [
+          [
+            182,
+            39
+          ],
+          [
+            41,
+            180
+          ]
+        ]
+      },
+      "spatial_cv": {
+        "auc_roc": 0.8438,
+        "f1": 0.777,
+        "precision": 0.7897,
+        "recall": 0.7647,
+        "accuracy": 0.7805,
+        "confusion_matrix": [
+          [
+            176,
+            45
+          ],
+          [
+            52,
+            169
+          ]
+        ]
+      },
+      "leakage_gap_auc": 0.0375
+    },
+    "Spatial-XAI-XGBoost": {
+      "random_cv": {
+        "auc_roc": 0.8755,
+        "f1": 0.8108,
+        "precision": 0.8072,
+        "recall": 0.8145,
+        "accuracy": 0.81,
+        "confusion_matrix": [
+          [
+            178,
+            43
+          ],
+          [
+            41,
+            180
+          ]
+        ]
+      },
+      "spatial_cv": {
+        "auc_roc": 0.8434,
+        "f1": 0.7945,
+        "precision": 0.8113,
+        "recall": 0.7783,
+        "accuracy": 0.7986,
+        "confusion_matrix": [
+          [
+            181,
+            40
+          ],
+          [
+            49,
+            172
+          ]
+        ]
+      },
+      "leakage_gap_auc": 0.0321
+    }
+  },
+  "per_block_xgb": {
+    "0": {
+      "n_samples": 94,
+      "n_landslides": 48,
+      "n_non_landslides": 46,
+      "auc_roc": 0.8428,
+      "f1": 0.8041,
+      "precision": 0.7959,
+      "recall": 0.8125,
+      "accuracy": 0.7979,
+      "confusion_matrix": [
+        [
+          36,
+          10
+        ],
+        [
+          9,
+          39
+        ]
+      ]
+    },
+    "1": {
+      "n_samples": 65,
+      "n_landslides": 3,
+      "n_non_landslides": 62,
+      "auc_roc": 0.9839,
+      "f1": 0.375,
+      "precision": 0.2308,
+      "recall": 1.0,
+      "accuracy": 0.8462,
+      "confusion_matrix": [
+        [
+          52,
+          10
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "2": {
+      "n_samples": 137,
+      "n_landslides": 101,
+      "n_non_landslides": 36,
+      "auc_roc": 0.8215,
+      "f1": 0.8,
+      "precision": 0.9459,
+      "recall": 0.6931,
+      "accuracy": 0.7445,
+      "confusion_matrix": [
+        [
+          32,
+          4
+        ],
+        [
+          31,
+          70
+        ]
+      ]
+    },
+    "3": {
+      "n_samples": 66,
+      "n_landslides": 13,
+      "n_non_landslides": 53,
+      "auc_roc": 0.8897,
+      "f1": 0.7333,
+      "precision": 0.6471,
+      "recall": 0.8462,
+      "accuracy": 0.8788,
+      "confusion_matrix": [
+        [
+          47,
+          6
+        ],
+        [
+          2,
+          11
+        ]
+      ]
+    },
+    "4": {
+      "n_samples": 80,
+      "n_landslides": 56,
+      "n_non_landslides": 24,
+      "auc_roc": 0.8542,
+      "f1": 0.8522,
+      "precision": 0.8305,
+      "recall": 0.875,
+      "accuracy": 0.7875,
+      "confusion_matrix": [
+        [
+          14,
+          10
+        ],
+        [
+          7,
+          49
+        ]
+      ]
+    }
+  },
+  "global_shap_ranking": [
+    {
+      "feature": "slope",
+      "mean_abs_shap": 1.0757
+    },
+    {
+      "feature": "dist_road_m",
+      "mean_abs_shap": 0.7211
+    },
+    {
+      "feature": "tpi",
+      "mean_abs_shap": 0.2417
+    },
+    {
+      "feature": "aspect_cos",
+      "mean_abs_shap": 0.1366
+    },
+    {
+      "feature": "elevation",
+      "mean_abs_shap": 0.1119
+    },
+    {
+      "feature": "bsi",
+      "mean_abs_shap": 0.1091
+    },
+    {
+      "feature": "dist_stream_m",
+      "mean_abs_shap": 0.0873
+    },
+    {
+      "feature": "ndwi",
+      "mean_abs_shap": 0.0692
+    },
+    {
+      "feature": "curvature",
+      "mean_abs_shap": 0.0308
+    },
+    {
+      "feature": "aspect_sin",
+      "mean_abs_shap": 0.0296
+    }
+  ]
+}
